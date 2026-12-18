@@ -8,7 +8,6 @@
    :entry "main.janet"
    :languages ["dart"]
    :extensions {"dart" ["dart"]}
-   :lsp {"dart" {:markers ["pubspec.yaml"] :single-file true :args ["language-server" "--protocol=lsp"]}}
    :toolchain {:id "dart.pub"
                :language "dart"
                :detect ["pubspec.yaml"]

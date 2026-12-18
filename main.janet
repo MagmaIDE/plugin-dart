@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "dart" "treesitter")
-(semantic/register-provider "dart" "lsp")
-
 (when-let [dir (dyn :magma/plugin-dir)]
   (dofile (string dir "/task_parser.janet")))
 
@@ -34,8 +32,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "dart" {:command "dart" :args @["format"]})
 
 # ── Test detection (`test('...')` / `testWidgets('...')`) & run-gutter ───────
 
@@ -100,3 +96,5 @@
 # ── Frameworks ───────────────────────────────────────────────────────────────
 
 (framework/register {:id "flutter" :name "Flutter" :kind "mobile" :files [] :dep-file "pubspec.yaml" :dep-keys ["flutter"]})
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))
